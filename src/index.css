@@ -1,0 +1,31 @@
+@import "tailwindcss";
+
+@theme {
+  --font-tajawal: "Tajawal", "sans-serif";
+  --color-gold: #d4af37;
+  --color-void: #050505;
+  --color-rift: #7c3aed; /* لون البعد التاني (بنفسجي غامق في دهبي) */
+}
+
+@layer base {
+  body {
+    @apply bg-void text-white font-tajawal overflow-x-hidden;
+    direction: rtl;
+  }
+}
+
+/* تأثير الثغرة (The Rift) */
+.rift-glow {
+  background: radial-gradient(circle, rgba(212,175,55,0.2) 0%, rgba(124,58,237,0.1) 50%, transparent 70%);
+  filter: blur(40px);
+  animation: pulse-rift 4s infinite alternate;
+}
+
+@keyframes pulse-rift {
+  0% { transform: scale(1); opacity: 0.5; }
+  100% { transform: scale(1.3); opacity: 0.8; }
+}
+
+.spotlight {
+  background: radial-gradient(50% 50% at 50% 50%, rgba(212, 175, 55, 0.15) 0%, transparent 100%);
+}
